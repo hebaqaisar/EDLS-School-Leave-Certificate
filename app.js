@@ -84,8 +84,15 @@ generateBtn.addEventListener('click', async () => {
     }
     const details = await res.json();
 
+    const serialRes = await fetch('/.netlify/functions/get-next-serial', { method: 'POST' });
+    if (!serialRes.ok){
+      const errBody = await serialRes.json().catch(() => ({}));
+      throw new Error(errBody.error || 'Could not get serial number.');
+    }
+    const serialData = await serialRes.json();
+
     const campus = campusSelect.value;
-    document.getElementById('serialNo').value = `${selectedStudent.edlsId}`;
+    document.getElementById('serialNo').value = serialData.serial;
     document.getElementById('regNo').value = `${selectedStudent.edlsId}`;
     document.getElementById('certName').value = `${details.firstName} ${details.lastName}`.trim();
     document.getElementById('fatherName').value = details.fatherName;
