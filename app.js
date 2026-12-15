@@ -12,8 +12,8 @@ const downloadBtn = document.getElementById('download-btn');
 
 // Campus dropdown C01–C15 excl. C11/C14 (no Off Campus — leaving
 // certificates are a regular-campus admin task; add it here later if needed)
-for (let i = 1; i <= 15; i++){
-  const code = 'C' + String(i).padStart(2, '0');
+for (let i = 1; i <= 16; i++){
+  const code = String(i).padStart(2, '0');
   if (EXCLUDED_CAMPUSES.includes(code)) continue;
   const opt = document.createElement('option');
   opt.value = code;
