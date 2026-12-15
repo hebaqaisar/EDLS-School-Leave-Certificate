@@ -42,10 +42,10 @@ exports.handler = async (event) => {
     );
 
     const sheets = google.sheets({ version: 'v4', auth });
-    const tab = process.env.STUDENTS_SHEET_TAB || 'CurrentRegistrations';
+    const tab = process.env.REGISTRATION_SHEET_TAB || 'CurrentRegistrations';
 
     const result = await sheets.spreadsheets.values.get({
-      spreadsheetId: process.env.STUDENTS_SHEET_ID,
+      spreadsheetId: process.env.REGISTRATION_SHEET_ID,
       range: `${tab}!A1:AZ`,
       valueRenderOption: 'UNFORMATTED_VALUE',
       dateTimeRenderOption: 'SERIAL_NUMBER'
