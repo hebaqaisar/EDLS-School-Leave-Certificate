@@ -4,7 +4,7 @@ const crypto = require('crypto');
 
 const REQ_TAB = 'CertificateRequests';
 const TEACH_TAB = 'CampusTeachers';
-const HOD_EMAIL = process.env.HOD_EMAIL || 'darakhshanmasood@edlseducation.org';
+const HOD_EMAIL = process.env.HOD_EMAIL || 'hebaqaisar18@gmail.com';
 const FINAL_EMAIL = process.env.FINAL_EMAIL || 'edlsgallery@edlseducation.org';
 const REQ_HEAD = ['Request ID', 'Created At', 'Status', 'Serial', 'Campus', 'EDLS ID', 'Student Name', 'Certificate Data', 'HOD Token', 'Teacher Token', 'Final Token',
   'Teacher Email', 'HOD Signature', 'HOD Signed At', 'Teacher Signature', 'Teacher Signed At'];

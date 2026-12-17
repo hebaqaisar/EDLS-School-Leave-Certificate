@@ -1,4 +1,6 @@
 // POST {t, signature}: stores a signature and passes the certificate on (HOD -> teacher -> admin).
+
+
 const C = require('./lib/common');
 
 function cleanSignature(sig) {   // a drawn signature: {w, h, strokes: [[[x, y], ...], ...]}
