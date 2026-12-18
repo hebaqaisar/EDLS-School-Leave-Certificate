@@ -10,7 +10,7 @@ exports.handler = async (event) => {
     // leaving date / reason / progress / remarks / issue date can be left blank here: the HOD and the teacher fill them in when they sign.
 
     const s = C.sheetsApi();
-    await C.ensureTab(s, C.TEACH_TAB, ['Campus', 'Teacher Name', 'Teacher Email'], [['01', '', 'zobianadeem51@gmail.com']]);
+    await C.ensureTab(s, C.TEACH_TAB, ['Campus', 'Teacher Name', 'Teacher Email'], [['01', '', 'qaisarheba@gmail.com']]);
     const teachers = (await s.spreadsheets.values.get({ spreadsheetId: C.SID(), range: `'${C.TEACH_TAB}'!A2:C` })).data.values || [];
     const t = teachers.find(r => C.campusKey(r[0]) === C.campusKey(campus) && /^\S+@\S+\.\S+$/.test(String(r[2] || '').trim()));
     if (!t) throw C.bad(`No teacher email is set for campus ${campus}. Add it in the "${C.TEACH_TAB}" tab of the certificate spreadsheet, then try again.`);
