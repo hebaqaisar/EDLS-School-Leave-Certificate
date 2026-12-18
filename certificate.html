@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>School Leaving Certificate — EDLS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto:wght@500&family=Dancing+Script:wght@600&family=Great+Vibes&family=Caveat:wght@600&family=Sacramento&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -89,18 +89,12 @@
 
     <div class="sig-row" style="margin-top: 40px;">
       <div class="sig-block">
-        <div class="sig-box" id="teacherSigBox" tabindex="0">
-          <span class="sig-hint">Click to upload, or paste (Ctrl+V)</span>
-          <input type="file" id="teacherSigFile" accept="image/*">
-        </div>
-        <div class="sig-line" font-size: 15px>Teacher</div>
+        <div class="sig-box pending"><span class="sig-hint">Signed digitally by the teacher</span></div>
+        <div class="sig-line">Teacher</div>
       </div>
       <div class="sig-block">
-        <div class="sig-box" id="headSigBox" tabindex="0">
-          <span class="sig-hint">Click to upload, or paste (Ctrl+V)</span>
-          <input type="file" id="headSigFile" accept="image/*">
-        </div>
-        <div class="sig-line" font-size: 15px>Headmistress</div>
+        <div class="sig-box pending"><span class="sig-hint">Signed digitally by the HOD</span></div>
+        <div class="sig-line">Headmistress</div>
       </div>
     </div>
 
@@ -112,8 +106,8 @@
   </div>
 
   <div class="actions" id="downloadActions" style="display:none;">
-    <div class="status" id="downloadStatus"></div>
-    <button type="button" id="download-btn">Download as PDF</button>
+    <div class="status" id="downloadStatus">The HOD will be emailed first, then the campus teacher. The signed copy comes back to you.</div>
+    <button type="button" id="send-btn"><span class="spinner"></span><span class="btn-label">Send for signing</span></button>
   </div>
 </div>
 

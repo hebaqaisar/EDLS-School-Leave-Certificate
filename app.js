@@ -8,7 +8,7 @@ const statusEl = document.getElementById('status');
 const certPreview = document.getElementById('certPreview');
 const downloadActions = document.getElementById('downloadActions');
 const downloadStatus = document.getElementById('downloadStatus');
-const downloadBtn = document.getElementById('download-btn');
+const sendBtn = document.getElementById('send-btn');
 
 // Campus dropdown C01–C15 excl. C11/C14 (no Off Campus — leaving
 // certificates are a regular-campus admin task; add it here later if needed)
@@ -101,6 +101,10 @@ generateBtn.addEventListener('click', async () => {
     document.getElementById('gradeAdmitted').value = selectedStudent.category;
     document.getElementById('currentGrade').value = selectedStudent.category;
 
+    sendBtn.disabled = false;
+    sendBtn.classList.remove('loading');
+    sendBtn.querySelector('.btn-label').textContent = 'Send for signing';
+    setDownloadStatus('The HOD will be emailed first, then the campus teacher. The signed copy comes back to you.', '');
     certPreview.classList.add('show');
     downloadActions.style.display = 'flex';
     certPreview.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -111,37 +115,6 @@ generateBtn.addEventListener('click', async () => {
     generateBtn.classList.remove('loading');
   }
 });
-
-// --- Signature: click-to-upload or paste-an-image (Ctrl+V) ---
-function wireSignatureBox(boxId, inputId){
-  const box = document.getElementById(boxId);
-  const input = document.getElementById(inputId);
-
-  function loadImage(file){
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      box.innerHTML = `<img src="${reader.result}" alt="signature">`;
-      box.dataset.filled = 'true';
-    };
-    reader.readAsDataURL(file);
-  }
-
-  box.addEventListener('click', () => input.click());
-  input.addEventListener('change', () => {
-    if (input.files[0]) loadImage(input.files[0]);
-  });
-  box.addEventListener('paste', (e) => {
-    const item = Array.from(e.clipboardData.items || []).find(i => i.type.startsWith('image/'));
-    if (item) loadImage(item.getAsFile());
-  });
-  // Allow paste while focused via keyboard too — some browsers only fire
-  // 'paste' on contenteditable/inputs, so also listen at document level
-  // when this box was the last one clicked.
-  box.addEventListener('focus', () => { document._activeSigBox = box; });
-}
-wireSignatureBox('teacherSigBox', 'teacherSigFile');
-wireSignatureBox('headSigBox', 'headSigFile');
 
 // --- Local test mode: open certificate.html?test=1 to preview the
 // certificate + PDF flow without any backend/deployment — fills in dummy
@@ -159,54 +132,31 @@ if (new URLSearchParams(location.search).get('test') === '1'){
   downloadActions.style.display = 'flex';
 }
 
-document.addEventListener('paste', (e) => {
-  if (!document._activeSigBox) return;
-  const item = Array.from(e.clipboardData.items || []).find(i => i.type.startsWith('image/'));
-  if (!item) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    document._activeSigBox.innerHTML = `<img src="${reader.result}" alt="signature">`;
-    document._activeSigBox.dataset.filled = 'true';
-  };
-  reader.readAsDataURL(item.getAsFile());
-});
+// --- Send for signing: HOD (email) -> campus teacher (email) -> back to the admin ---
+const CERT_IDS = ['serialNo', 'regNo', 'certName', 'fatherName', 'dob', 'religion', 'admissionDate', 'gradeAdmitted', 'currentGrade', 'leavingDate', 'leavingReason', 'progress', 'remarks', 'certDate'];
 
-function formatDateForPrint(isoValue){
-  if (!isoValue) return '';
-  const [y, m, d] = isoValue.split('-');
-  if (!y || !m || !d) return isoValue;
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
+function setDownloadStatus(text, kind){
+  downloadStatus.textContent = text;
+  downloadStatus.className = 'status' + (kind ? ' ' + kind : '');
 }
 
-function fillPrintDateSpans(){
-  document.getElementById('leavingDatePrint').textContent =
-    formatDateForPrint(document.getElementById('leavingDate').value);
-  document.getElementById('certDatePrint').textContent =
-    formatDateForPrint(document.getElementById('certDate').value);
-}
-
-// --- Download as PDF (print) ---
-downloadBtn.addEventListener('click', () => {
-  const teacherFilled = document.getElementById('teacherSigBox').dataset.filled === 'true';
-  const headFilled = document.getElementById('headSigBox').dataset.filled === 'true';
-  const certDate = document.getElementById('certDate').value;
-
-  if (!teacherFilled || !headFilled){
-    downloadStatus.textContent = 'Both signatures are required before downloading.';
-    downloadStatus.className = 'status error';
-    return;
+sendBtn.addEventListener('click', async () => {
+  const cert = Object.fromEntries(CERT_IDS.map(id => [id, document.getElementById(id).value]));
+  setDownloadStatus('', '');
+  sendBtn.disabled = true;
+  sendBtn.classList.add('loading');
+  try{
+    const res = await fetch('/.netlify/functions/request-signing', {
+      method: 'POST',
+      body: JSON.stringify({ campus: campusSelect.value, cert })
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || 'Could not send the certificate for signing.');
+    setDownloadStatus('Sent. The HOD has been emailed; you will get the signed copy by email once the teacher has signed too.', 'success');
+    sendBtn.querySelector('.btn-label').textContent = 'Sent';   // stays disabled so the same certificate cannot be sent twice
+  } catch (err){
+    setDownloadStatus(err.message, 'error');
+    sendBtn.disabled = false;
+    sendBtn.classList.remove('loading');
   }
-  if (!certDate){
-    downloadStatus.textContent = 'Please set the certificate date.';
-    downloadStatus.className = 'status error';
-    return;
-  }
-  downloadStatus.textContent = '';
-  downloadStatus.className = 'status';
-  if (document.activeElement && document.activeElement.blur){
-    document.activeElement.blur();
-  }
-  fillPrintDateSpans();
-  window.print();
 });

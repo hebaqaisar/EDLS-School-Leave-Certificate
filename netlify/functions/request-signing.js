@@ -7,7 +7,7 @@ exports.handler = async (event) => {
     const body = JSON.parse(event.body || '{}'), raw = body.cert || {}, campus = String(body.campus || '').trim();
     const cert = Object.fromEntries(C.CERT_FIELDS.map(k => [k, String(raw[k] ?? '').trim().slice(0, 2000)]));
     if (!campus || !cert.serialNo || !cert.certName || !cert.regNo) throw C.bad('The certificate is incomplete. Generate it again first.');
-    if (!cert.leavingDate || !cert.certDate) throw C.bad('Please fill in the date of leaving and the date of issue first.');
+    // leaving date / reason / progress / remarks / issue date can be left blank here: the HOD and the teacher fill them in when they sign.
 
     const s = C.sheetsApi();
     await C.ensureTab(s, C.TEACH_TAB, ['Campus', 'Teacher Name', 'Teacher Email'], [['01', '', 'zobianadeem51@gmail.com']]);
