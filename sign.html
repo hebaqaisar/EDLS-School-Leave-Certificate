@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign Leaving Certificate — EDLS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Roboto:wght@500&family=Dancing+Script:wght@600&family=Great+Vibes&family=Caveat:wght@600&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="sheet">
+  <div class="letterhead no-print">
+    <h1>Leaving Certificate</h1>
+    <div class="badge">EDLS Education<br><strong id="roleBadge">SIGN</strong></div>
+  </div>
+  <p class="subline no-print" id="intro"><span class="dot"></span>Loading certificate…</p>
+  <div class="notice no-print" id="notice" style="display:none;"></div>
+
+  <div class="cert-preview show" id="certPreview">
+    <img src="./logo.png" alt="" class="cert-watermark">
+    <div class="cert-header" style="align-items: centre">
+      <img src="./logo.png">
+      <div class="org-name">EDVANTAGE DIGITAL LEARNING SYSTEM</div>
+    </div>
+    <div class="cert-title">School Leaving Certificate</div>
+
+    <div class="cert-row">
+      <div class="cert-field"><label>Serial No. :</label><input style= "width:70%;" id="serialNo" readonly></div>
+      <div class="cert-field"><label>Registration No. :</label><input style= "width:55%;" id="regNo" readonly></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field"><label>Student Name:</label><input id="certName" readonly></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field"><label>Father's Name:</label><input id="fatherName" readonly></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field"><label>Date of Birth:</label><input id="dob" style= "width:60%;" readonly></div>
+      <div class="cert-field"><label>Religion:</label><input id="religion" style= "width:71%;" value="Islam" readonly></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field"><label>Date of Admission:</label><input id="admissionDate" style= "width:76%;" readonly></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field"><label>Grade Admitted To:</label><input id="gradeAdmitted" style= "width:50%;" readonly></div>
+      <div class="cert-field"><label>Current Grade:</label><input id="currentGrade" style= "width:60%;" readonly></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field"><label>Date of Leaving:</label><input id="leavingDate" style= "width:60%; border:none; border-bottom: 1.5px solid #000 !important; border-radius:0%" type="date";><span class="print-date-value" id="leavingDatePrint" style="font-weight: 600;"></span></div>
+      <div class="cert-field"><label>Reason of Leaving:</label><input id="leavingReason" style= "width:40%; border:none; border-bottom: 1.5px solid #000 !important; border-radius:0%" type="text"></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field" style="width: 100%; display: flex; flex-direction:column; align-items: flex-start; gap:2px"><label>Progress:</label><textarea id="progress" style="width: 100%; border:none; border-bottom: 1.5px solid #000 !important; border-radius:0%; height:fit-content;"></textarea></div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-field" style="width: 100%; display: flex; flex-direction:column; align-items: flex-start; gap:2px"><label>Remarks:</label><textarea id="remarks" style="width: 100%; border:none; border-bottom: 1.5px solid #000 !important; border-radius:0%; height:fit-content;"></textarea></div>
+    </div>
+
+    <div class="sig-row" style="margin-top: 40px;">
+      <div class="sig-block">
+        <div class="sig-box" id="teacherSigBox"><span class="sig-hint">Awaiting signature</span></div>
+        <div class="sig-line">Teacher</div>
+      </div>
+      <div class="sig-block">
+        <div class="sig-box" id="headSigBox"><span class="sig-hint">Awaiting signature</span></div>
+        <div class="sig-line">Headmistress</div>
+      </div>
+    </div>
+
+    <div class="cert-date-row cert-field">
+      <label style="font-weight: 300; font-size: 14px; margin-bottom:3px;">Date of Issue:</label>
+      <input id="certDate" type="date" style="width: 30%;"><span class="print-date-value" id="certDatePrint" style="font-weight: 600; border:none; font-size:14px"></span>
+    </div>
+    <div class="cert-certify">Certified that the above particulars are in accordance with the school record</div>
+  </div>
+
+  <div class="sign-panel no-print" id="signPanel" style="display:none;">
+    <h2>Your signature</h2>
+    <p class="sign-help">Check the certificate above. You can fill in or correct the underlined fields (date of leaving, reason, progress, remarks, date of issue). Then type your full name and pick a style: that becomes your signature.</p>
+    <label for="signName">Type your full name</label>
+    <input type="text" id="signName" maxlength="60" autocomplete="name" placeholder="e.g. Heba Qaisar">
+    <div class="font-choices" id="fontChoices">
+      <label class="font-choice"><input type="radio" name="sigFont" value="dancing" checked><span class="typed-sig font-dancing">Your Name</span></label>
+      <label class="font-choice"><input type="radio" name="sigFont" value="vibes"><span class="typed-sig font-vibes">Your Name</span></label>
+      <label class="font-choice"><input type="radio" name="sigFont" value="caveat"><span class="typed-sig font-caveat">Your Name</span></label>
+      <label class="font-choice"><input type="radio" name="sigFont" value="sacramento"><span class="typed-sig font-sacramento">Your Name</span></label>
+    </div>
+    <label class="confirm"><input type="checkbox" id="signConfirm"> I confirm the details above are correct and I adopt this typed name as my signature.</label>
+    <div class="actions">
+      <div class="status" id="signStatus"></div>
+      <button type="button" id="signBtn"><span class="spinner"></span><span class="btn-label">Sign and send</span></button>
+    </div>
+  </div>
+
+  <div class="actions no-print" id="finalActions" style="display:none;">
+    <div class="status" id="finalStatus">Signed by both. Use “Save as PDF” in the print window.</div>
+    <button type="button" id="download-btn">Download as PDF</button>
+  </div>
+</div>
+
+<script src="sign.js"></script>
+</body>
+</html>
