@@ -16,7 +16,10 @@ function cleanSignature(sig) {   // a typed signature: {name, font}. The page dr
 
 function applyEdits(cert, edits) {   // only the text fields are editable; names, serial no., etc. can never be changed from a signing link
   const next = { ...cert };
-  for (const k of EDITABLE) if (edits && typeof edits[k] === 'string') next[k] = edits[k].trim().slice(0, 2000);
+  for (const k of EDITABLE) {
+    if (k === 'leavingDate' && cert.leavingDate) continue;   // already taken from the registration sheet: locked
+    if (edits && typeof edits[k] === 'string') next[k] = edits[k].trim().slice(0, 2000);
+  }
   for (const [k, label] of Object.entries(REQUIRED)) if (!next[k]) throw C.bad(`Please fill in the ${label} before signing.`);
   return next;
 }

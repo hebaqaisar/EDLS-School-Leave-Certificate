@@ -1,7 +1,8 @@
 const EXCLUDED_CAMPUSES = ['C11', 'C14'];
 
 const campusSelect = document.getElementById('campus');
-const studentSelect = document.getElementById('student');
+const studentSearch = document.getElementById('studentSearch');
+const studentList = document.getElementById('studentList');
 const studentLoadState = document.getElementById('studentLoadState');
 const generateBtn = document.getElementById('generate-btn');
 const statusEl = document.getElementById('status');
@@ -25,8 +26,11 @@ let currentStudents = [];
 let selectedStudent = null;
 
 function resetStudentSelect(placeholder){
-  studentSelect.innerHTML = `<option value="" disabled selected>${placeholder}</option>`;
-  studentSelect.disabled = true;
+  studentSearch.value = '';
+  studentSearch.placeholder = placeholder;
+  studentSearch.disabled = true;
+  studentList.hidden = true;
+  studentList.innerHTML = '';
 }
 function setStatus(text, kind){
   statusEl.textContent = text;
@@ -51,9 +55,8 @@ campusSelect.addEventListener('change', async () => {
       resetStudentSelect('No students found');
       return;
     }
-    studentSelect.innerHTML = '<option value="" disabled selected>Select student</option>' +
-      currentStudents.map((s, i) => `<option value="${i}">${s.name} (${s.edlsId})</option>`).join('');
-    studentSelect.disabled = false;
+    studentSearch.placeholder = `Search by EDLS ID or name (${currentStudents.length} students)`;
+    studentSearch.disabled = false;
   } catch (err){
     resetStudentSelect('Could not load students');
   } finally {
@@ -61,11 +64,69 @@ campusSelect.addEventListener('change', async () => {
   }
 });
 
-studentSelect.addEventListener('change', () => {
-  selectedStudent = currentStudents[studentSelect.value] || null;
+// --- Searchable student picker: type part of an EDLS ID or a name ---
+const MAX_SHOWN = 80;
+let comboItems = [];     // students currently listed
+let comboActive = -1;    // keyboard-highlighted row
+const squash = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');   // "C01_EDLS 0012" and "c01edls0012" match
+
+function studentLabel(s){ return `${s.name} (${s.edlsId})`; }
+
+function renderStudentList(){
+  const q = squash(studentSearch.value);
+  const matches = currentStudents.filter(s => !q || squash(s.edlsId).includes(q) || squash(s.name).includes(q));
+  comboItems = matches.slice(0, MAX_SHOWN);
+  comboActive = comboItems.length ? 0 : -1;
+  if (!matches.length){
+    studentList.innerHTML = '<div class="combo-empty">No student matches that search</div>';
+  } else {
+    studentList.innerHTML = comboItems.map((s, i) =>
+      `<div class="combo-item${i === 0 ? ' active' : ''}" role="option" data-i="${i}"><span class="combo-id"></span><span class="combo-name"></span></div>`).join('') +
+      (matches.length > MAX_SHOWN ? `<div class="combo-empty">${matches.length - MAX_SHOWN} more: keep typing to narrow down</div>` : '');
+    studentList.querySelectorAll('.combo-item').forEach((el, i) => {   // textContent, so names can never inject HTML
+      el.querySelector('.combo-id').textContent = comboItems[i].edlsId;
+      el.querySelector('.combo-name').textContent = comboItems[i].name;
+    });
+  }
+  studentList.hidden = false;
+}
+
+function pickStudent(s){
+  selectedStudent = s;
+  studentSearch.value = studentLabel(s);
+  studentList.hidden = true;
   certPreview.classList.remove('show');
   downloadActions.style.display = 'none';
+}
+
+function setActive(i){
+  const rows = studentList.querySelectorAll('.combo-item');
+  if (!rows.length) return;
+  comboActive = (i + rows.length) % rows.length;
+  rows.forEach((r, k) => r.classList.toggle('active', k === comboActive));
+  rows[comboActive].scrollIntoView({ block: 'nearest' });
+}
+
+studentSearch.addEventListener('focus', () => { if (!studentSearch.disabled){ studentSearch.select(); renderStudentList(); } });
+studentSearch.addEventListener('input', () => {
+  selectedStudent = null;               // typing again means the earlier pick no longer applies
+  certPreview.classList.remove('show');
+  downloadActions.style.display = 'none';
+  renderStudentList();
 });
+studentSearch.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown'){ e.preventDefault(); studentList.hidden ? renderStudentList() : setActive(comboActive + 1); }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); setActive(comboActive - 1); }
+  else if (e.key === 'Enter'){ if (!studentList.hidden && comboItems[comboActive]){ e.preventDefault(); pickStudent(comboItems[comboActive]); } }
+  else if (e.key === 'Escape'){ studentList.hidden = true; }
+});
+studentList.addEventListener('mousedown', e => {   // mousedown (not click) so it fires before the input loses focus
+  const row = e.target.closest('.combo-item');
+  if (!row) return;
+  e.preventDefault();
+  pickStudent(comboItems[Number(row.dataset.i)]);
+});
+studentSearch.addEventListener('blur', () => { studentList.hidden = true; });
 
 generateBtn.addEventListener('click', async () => {
   if (!selectedStudent){
@@ -98,6 +159,10 @@ generateBtn.addEventListener('click', async () => {
     document.getElementById('fatherName').value = details.fatherName;
     document.getElementById('dob').value = details.dob;
     document.getElementById('admissionDate').value = details.admissionDate;
+    const leavingEl = document.getElementById('leavingDate');
+    leavingEl.value = details.leavingDate || selectedStudent.leavingDate || '';
+    leavingEl.disabled = !!leavingEl.value;   // taken from the registration sheet: not typed by hand (stays open only if the sheet has no date)
+    leavingEl.title = leavingEl.value ? 'Taken from the registration sheet' : '';
     document.getElementById('gradeAdmitted').value = selectedStudent.category;
     document.getElementById('currentGrade').value = selectedStudent.category;
 

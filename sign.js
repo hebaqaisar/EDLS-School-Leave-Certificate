@@ -46,8 +46,9 @@ function fillCert(cert, editable){
   Object.entries(FIELD_IDS).forEach(([key, id]) => { if ($(id)) $(id).value = cert[key] || ''; });
   EDITABLE.forEach(id => {
     const el = $(id);
-    el.readOnly = !editable;
-    if (el.tagName === 'INPUT' && el.type === 'date') el.disabled = !editable;
+    const canEdit = editable && !(id === 'leavingDate' && cert.leavingDate);   // a leaving date from the registration sheet is locked
+    el.readOnly = !canEdit;
+    if (el.tagName === 'INPUT' && el.type === 'date') el.disabled = !canEdit;
   });
   document.querySelectorAll('textarea').forEach(t => { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight, 40) + 'px'; });
 }

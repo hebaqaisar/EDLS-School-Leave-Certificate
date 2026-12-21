@@ -31,9 +31,10 @@
       <div class="field-index">02</div>
       <div class="field-body">
         <label for="student">Student</label>
-        <select id="student" required disabled>
-          <option value="" disabled selected>Select campus first</option>
-        </select>
+        <div class="combo" id="studentCombo">
+          <input type="text" id="studentSearch" placeholder="Select campus first" autocomplete="off" spellcheck="false" disabled>
+          <div class="combo-list" id="studentList" role="listbox" hidden></div>
+        </div>
       </div>
     </div>
     <div class="load-state" id="studentLoadState"><span class="spinner-sm"></span>Loading students…</div>

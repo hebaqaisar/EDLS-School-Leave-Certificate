@@ -895,3 +895,15 @@ textarea:focus{
 }
 
 textarea{ resize: none; }
+
+
+/* --- Searchable student picker --- */
+.combo{ position: relative; }
+.combo input{ width: 100%; box-sizing: border-box; }
+.combo-list{ position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); max-height: 280px; overflow-y: auto; background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius-sm); box-shadow: 0 10px 28px rgba(28,43,51,0.14); }
+.combo-list[hidden]{ display: none; }
+.combo-item{ display: flex; gap: 12px; align-items: baseline; padding: 9px 12px; cursor: pointer; font-size: 14px; }
+.combo-item.active, .combo-item:hover{ background: var(--accent-wash); }
+.combo-id{ font-weight: 600; color: var(--accent-deep); white-space: nowrap; }
+.combo-name{ color: var(--ink); }
+.combo-empty{ padding: 10px 12px; font-size: 13px; color: var(--ink-soft); }
