@@ -50,8 +50,11 @@ function fillCert(cert, editable){
     el.readOnly = !canEdit;
     if (el.tagName === 'INPUT' && el.type === 'date') el.disabled = !canEdit;
   });
-  document.querySelectorAll('textarea').forEach(t => { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight, 40) + 'px'; });
+  growAll();
 }
+
+function autoGrow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }   // height follows the text
+function growAll(){ document.querySelectorAll('.cert-field textarea').forEach(autoGrow); }
 
 function currentFont(){ return document.querySelector('input[name="sigFont"]:checked').value; }
 
@@ -97,7 +100,10 @@ async function load(){
 
 $('signName').addEventListener('input', updateLivePreview);
 document.querySelectorAll('input[name="sigFont"]').forEach(r => r.addEventListener('change', updateLivePreview));
-document.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight, 40) + 'px'; }));
+document.querySelectorAll('.cert-field textarea').forEach(t => t.addEventListener('input', () => autoGrow(t)));
+window.addEventListener('resize', growAll);
+window.addEventListener('beforeprint', growAll);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(growAll);
 
 $('signBtn').addEventListener('click', async () => {
   const status = $('signStatus');

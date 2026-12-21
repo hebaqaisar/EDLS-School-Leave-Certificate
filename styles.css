@@ -907,3 +907,11 @@ textarea{ resize: none; }
 .combo-id{ font-weight: 600; color: var(--accent-deep); white-space: nowrap; }
 .combo-name{ color: var(--ink); }
 .combo-empty{ padding: 10px 12px; font-size: 13px; color: var(--ink-soft); }
+
+
+/* --- Printing: page margins, and notes boxes that hug their text --- */
+@page{ size: A4; margin: 0; }
+@media print{
+  .cert-preview{ padding: 10mm 16mm !important; }
+}
+.cert-field textarea{ resize: none !important; overflow: hidden !important; min-height: 0 !important; height: auto; line-height: 1.5; }

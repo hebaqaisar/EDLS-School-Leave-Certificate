@@ -171,6 +171,7 @@ generateBtn.addEventListener('click', async () => {
     sendBtn.querySelector('.btn-label').textContent = 'Send for signing';
     setDownloadStatus('The HOD will be emailed first, then the campus teacher. The signed copy comes back to you.', '');
     certPreview.classList.add('show');
+    growAll();
     downloadActions.style.display = 'flex';
     certPreview.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err){
@@ -225,3 +226,12 @@ sendBtn.addEventListener('click', async () => {
     sendBtn.classList.remove('loading');
   }
 });
+
+
+// --- Progress / remarks boxes grow with the text (no drag handle) ---
+function autoGrow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+function growAll(){ document.querySelectorAll('.cert-field textarea').forEach(autoGrow); }
+document.querySelectorAll('.cert-field textarea').forEach(t => t.addEventListener('input', () => autoGrow(t)));
+window.addEventListener('resize', growAll);
+window.addEventListener('beforeprint', growAll);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(growAll);
