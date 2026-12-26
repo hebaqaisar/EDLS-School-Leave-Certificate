@@ -87,6 +87,11 @@ function cleanValues(type, raw, { only } = {}) {
     const v = String((raw || {})[k] == null ? '' : raw[k]).replace(/\s+/g, ' ').trim().slice(0, 200);
     if (f.required && !v) throw bad(`Please fill in: ${f.label}.`);
     if (v && f.type === 'date' && (!/^\d{4}-\d{2}-\d{2}$/.test(v) || isNaN(Date.parse(v)))) throw bad(`${f.label} is not a valid date.`);
+    if (v && f.type === 'amount') {   // an amount like "5000" or "5,000" is stored as "5,000"
+      const digits = v.replace(/[,\s]/g, '');
+      if (!/^\d{1,9}$/.test(digits)) throw bad(`${f.label} must be a number, for example 5,000.`);
+      vals[k] = Number(digits).toLocaleString('en-US'); continue;
+    }
     vals[k] = v;
   }
   return vals;

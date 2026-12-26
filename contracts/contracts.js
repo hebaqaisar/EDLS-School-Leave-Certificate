@@ -18,7 +18,10 @@
       address:      { label: 'Address', required: true, employeeCanEdit: true },
       campus:       { label: 'Campus / Center', required: true },
       appointedAs:  { label: 'Appointed as', required: true },
-      startDate:    { label: 'Start date', type: 'date', required: true }
+      startDate:    { label: 'Start date', type: 'date', required: true },
+      trainingSalary:     { label: 'Salary during training (PKR)', type: 'amount', required: true, default: '5,000' },
+      firstTwoSalary:     { label: 'Salary for the first two months (PKR)', type: 'amount', required: true, default: '10,000' },
+      afterProbationSalary: { label: 'Salary after probation (PKR)', type: 'amount', required: true, default: '11,000' }
     },
     intro: 'This Employment Contract is made on {contractDate}.',
     sections: [
@@ -38,11 +41,11 @@
                'Participate in trainings, meetings, and evaluations', 'Follow all EDLS policies, SOPs, and instructions'] } ] },
       { h: '6. Compensation & Salary Structure', blocks: [
         { p: '**a) Salary During Training Period:**' },
-        { p: 'During training the salary will be **5,000 PKR** as decided by EDLS management.' },
+        { p: 'During training the salary will be **{trainingSalary} PKR** as decided by EDLS management.' },
         { p: 'b) **Salary During First Two Months**:' },
-        { p: 'Salary for the initial two (2) months will be **10,000 PKR**.' },
+        { p: 'Salary for the initial two (2) months will be **{firstTwoSalary} PKR**.' },
         { p: '**c) Salary After Completion of Probation**:' },
-        { p: 'Upon successful completion of probation, salary will be **11,000 PKR** as per management decision.' } ] },
+        { p: 'Upon successful completion of probation, salary will be **{afterProbationSalary} PKR** as per management decision.' } ] },
       { h: '7. Code of Conduct', blocks: [
         { p: 'The employee agrees to:' },
         { ul: ['Follow all organizational policies, rules, and procedures.', 'Maintain professional behavior at all times.',
@@ -89,7 +92,7 @@
       designation:  { label: 'Designation', required: true },
       lineManager:  { label: 'Line manager', required: true },
       startDate:    { label: 'Start date', type: 'date', required: true },
-      probation:    { label: 'Probation period', required: true }
+      probation:    { label: 'Probation period', required: true, default: 'three (3) months' }
     },
     intro: 'This Employment Contract is made on **{contractDate}**',
     sections: [

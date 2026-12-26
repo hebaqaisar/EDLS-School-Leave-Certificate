@@ -69,10 +69,11 @@ $('showInactive').addEventListener('change', () => { if (document.activeElement 
 // --- the contract: defaults from the sheet, then everything stays editable ---
 const today = () => new Date().toISOString().slice(0, 10);
 function defaultsFor(t, d, keep) {
-  const base = { contractDate: keep.contractDate || today(), name: d.name, startDate: d.joiningDate };
+  const fromDefs = Object.fromEntries(Object.entries(CONTRACTS[t].fields).filter(([, f]) => f.default != null).map(([k, f]) => [k, f.default]));   // e.g. the standard salary amounts
+  const base = { ...fromDefs, contractDate: keep.contractDate || today(), name: d.name, startDate: d.joiningDate };
   return t === 'facilitator'
     ? { ...base, address: d.address, campus: d.campus, appointedAs: d.jobTitle || d.designation || 'Facilitator' }
-    : { ...base, designation: d.designation || d.jobTitle, lineManager: '', probation: 'three (3) months' };
+    : { ...base, designation: d.designation || d.jobTitle, lineManager: '' };
 }
 function refresh() {
   type = (document.querySelector('input[name="ctype"]:checked') || {}).value || '';

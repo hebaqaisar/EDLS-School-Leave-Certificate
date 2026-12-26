@@ -19,11 +19,11 @@
 
     function fieldNode(key) {
       const f = def.fields[key]; if (!f) return document.createTextNode('');
-      const val = values[key] || '';
-      if (!editable.has(key)) return el('span', { class: 'fv' + (val ? '' : ' blank') }, val ? (f.type === 'date' ? fmtDate(val) : val) : '\u00a0');
-      const input = el('input', { type: f.type === 'date' ? 'date' : 'text', class: 'fld' + (f.type === 'date' ? ' fld-date' : ''), 'data-f': key, placeholder: f.label, maxlength: 200, autocomplete: 'off' });
+      const val = values[key] || f.default || '';
+      if (!editable.has(key)) return el('span', { class: 'fv' + (val ? '' : ' blank') + (f.type === 'amount' ? ' amt' : '') }, val ? (f.type === 'date' ? fmtDate(val) : val) : '\u00a0');
+      const input = el('input', { type: f.type === 'date' ? 'date' : 'text', class: 'fld' + (f.type === 'date' ? ' fld-date' : ''), 'data-f': key, placeholder: f.label, maxlength: 200, autocomplete: 'off', inputmode: f.type === 'amount' ? 'numeric' : false });
       input.value = val;
-      const size = () => { if (f.type !== 'date') input.style.width = Math.min(60, Math.max(14, input.value.length + 3)) + 'ch'; };
+      const size = () => { if (f.type !== 'date') input.style.width = Math.min(60, Math.max(f.type === 'amount' ? 8 : 14, input.value.length + 3)) + 'ch'; };
       input.addEventListener('input', () => { size(); if (opts.onInput) opts.onInput(key, input.value); });
       size(); inputs[key] = input; return input;
     }
