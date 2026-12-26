@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Employment Contract — EDLS</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600&family=Great+Vibes&family=Caveat:wght@600&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sheet">
+  <div class="letterhead">
+    <h1>Employment Contract</h1>
+    <div class="badge">EDLS Education<br><strong>HR</strong></div>
+  </div>
+
+  <div class="card" id="gate">
+    <h2>HR access</h2>
+    <p class="hint">Enter the HR access code to see the employee list.</p>
+    <input type="password" id="code" placeholder="Access code" autocomplete="current-password">
+    <div class="actions"><div class="status" id="gateStatus"></div><button type="button" id="unlockBtn">Unlock</button></div>
+  </div>
+
+  <div id="main" hidden>
+    <div class="card">
+      <h2>1. Which contract?</h2>
+      <p class="hint">Facilitators and the central team / administrators have different contracts.</p>
+      <div class="types">
+        <label class="type"><input type="radio" name="ctype" value="facilitator"><b>Facilitator</b><span>Campus-based teaching staff</span></label>
+        <label class="type"><input type="radio" name="ctype" value="central"><b>Central Team / Administrator</b><span>Remote, online central team</span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Which employee?</h2>
+      <p class="hint">Search by employee ID or name. Their details are filled into the contract for you.</p>
+      <div class="combo">
+        <input type="text" id="empSearch" placeholder="Loading employees…" autocomplete="off" spellcheck="false" disabled>
+        <div class="combo-list" id="empList" hidden></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="showInactive"> Include inactive employees</label>
+    </div>
+
+    <div id="work" hidden>
+      <div class="card">
+        <h2>3. Check the contract</h2>
+        <p class="hint">The highlighted fields can be edited. Everything else is the standard contract wording.</p>
+        <label class="lbl" for="empEmail">Employee’s email (the contract is sent here to be signed)</label>
+        <input type="email" id="empEmail" placeholder="name@example.com" autocomplete="off">
+      </div>
+
+      <div class="paper" id="paper">
+        <img class="watermark" src="/logo.png" alt="">
+        <table class="pg"><thead><tr><td><div class="pg-sp"></div></td></tr></thead>
+          <tbody><tr><td><div id="contract"></div></td></tr></tbody>
+          <tfoot><tr><td><div class="pg-sp"></div></td></tr></tfoot></table>
+      </div>
+
+      <div class="actions">
+        <div class="status" id="sendStatus">The employee signs first, then the employer. The signed copy comes back to HR by email.</div>
+        <button type="button" id="sendBtn">Send for signing</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="contracts.js"></script>
+<script src="contract-view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

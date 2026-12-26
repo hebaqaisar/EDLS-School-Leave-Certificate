@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign Employment Contract — EDLS</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600&family=Great+Vibes&family=Caveat:wght@600&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sheet">
+  <div class="letterhead no-print">
+    <h1>Employment Contract</h1>
+    <div class="badge">EDLS Education<br><strong id="roleBadge">SIGN</strong></div>
+  </div>
+  <p class="subline no-print" id="intro">Loading contract…</p>
+  <div class="notice no-print" id="notice" hidden></div>
+
+  <div class="paper" id="paper" hidden>
+    <img class="watermark" src="/logo.png" alt="">
+    <table class="pg"><thead><tr><td><div class="pg-sp"></div></td></tr></thead>
+      <tbody><tr><td><div id="contract"></div></td></tr></tbody>
+      <tfoot><tr><td><div class="pg-sp"></div></td></tr></tfoot></table>
+  </div>
+
+  <div class="card no-print" id="signPanel" hidden>
+    <h2>Your signature</h2>
+    <p class="hint" id="signHelp">Read the contract above. Then type your full name and pick a style: that becomes your signature.</p>
+    <label class="lbl" for="signName">Type your full name</label>
+    <input type="text" id="signName" maxlength="60" autocomplete="name" placeholder="Your full name">
+    <div class="font-choices" id="fontChoices">
+      <label class="font-choice"><input type="radio" name="sigFont" value="dancing" checked><span class="typed-sig font-dancing">Your Name</span></label>
+      <label class="font-choice"><input type="radio" name="sigFont" value="vibes"><span class="typed-sig font-vibes">Your Name</span></label>
+      <label class="font-choice"><input type="radio" name="sigFont" value="caveat"><span class="typed-sig font-caveat">Your Name</span></label>
+      <label class="font-choice"><input type="radio" name="sigFont" value="sacramento"><span class="typed-sig font-sacramento">Your Name</span></label>
+    </div>
+    <label class="confirm"><input type="checkbox" id="signConfirm"> I have read and understood this contract and agree to all its terms. I adopt this typed name as my signature.</label>
+    <div class="actions"><div class="status" id="signStatus"></div><button type="button" id="signBtn">Sign and send</button></div>
+  </div>
+
+  <div class="actions no-print" id="finalActions" hidden>
+    <div class="status">Signed by both parties. In the print window choose “Save as PDF”.</div>
+    <button type="button" id="printBtn">Save as PDF</button>
+  </div>
+</div>
+<script src="contracts.js"></script>
+<script src="contract-view.js"></script>
+<script src="sign.js"></script>
+</body>
+</html>
