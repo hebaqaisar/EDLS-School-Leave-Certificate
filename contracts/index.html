@@ -57,22 +57,9 @@
           <tfoot><tr><td><div class="pg-sp"></div></td></tr></tfoot></table>
       </div>
 
-      <div class="card" id="hrSign">
-        <h2>4. Sign for EDLS</h2>
-        <p class="hint">Type your name and pick a style: that becomes EDLS’s signature on the contract, dated today. Then the employee is emailed to sign.</p>
-        <label class="lbl" for="hrName">Your full name</label>
-        <input type="text" id="hrName" maxlength="60" autocomplete="name" placeholder="Your full name">
-        <div class="font-choices" id="hrFonts">
-          <label class="font-choice"><input type="radio" name="hrFont" value="dancing" checked><span class="typed-sig font-dancing">Your Name</span></label>
-          <label class="font-choice"><input type="radio" name="hrFont" value="vibes"><span class="typed-sig font-vibes">Your Name</span></label>
-          <label class="font-choice"><input type="radio" name="hrFont" value="caveat"><span class="typed-sig font-caveat">Your Name</span></label>
-          <label class="font-choice"><input type="radio" name="hrFont" value="sacramento"><span class="typed-sig font-sacramento">Your Name</span></label>
-        </div>
-        <label class="confirm"><input type="checkbox" id="hrConfirm"> I confirm the details above are correct and I sign this contract on behalf of EDLS.</label>
-        <div class="actions">
-          <div class="status" id="sendStatus">The employee signs next. The signed copy then comes back to HR by email.</div>
-          <button type="button" id="sendBtn">Sign and send to employee</button>
-        </div>
+      <div class="actions">
+        <div class="status" id="sendStatus">The employee signs first. Then you get an email to add EDLS’s signature.</div>
+        <button type="button" id="sendBtn">Send for signing</button>
       </div>
     </div>
   </div>

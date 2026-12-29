@@ -1,4 +1,4 @@
-// Shared pieces for the employment-contract flow: HR signs for EDLS when she creates the contract -> the employee is emailed and signs -> the signed copy goes back to HR.
+// Shared pieces for the employment-contract flow: HR creates and sends the contract -> the employee signs -> HR is emailed and adds EDLS's signature -> done.
 const { google } = require('googleapis');
 const crypto = require('crypto');
 const CONTRACTS = require('../../../contracts/contracts.js');
@@ -8,7 +8,7 @@ const REQ_TAB = 'ContractRequests';
 const REQ_HEAD = ['Request ID', 'Created At', 'Status', 'Contract Type', 'Employee ID', 'Employee Name', 'Contract Data', 'Employee Token', 'Employer Token', 'Final Token',
   'Employee Email', 'Employee Signature', 'Employee Signed At', 'Employer Signature', 'Employer Signed At'];
 const COL = { id: 0, created: 1, status: 2, type: 3, empId: 4, empName: 5, data: 6, empTok: 7, emplTok: 8, finalTok: 9, empEmail: 10, empSig: 11, empAt: 12, emplSig: 13, emplAt: 14 };
-const ST = { emp: 'Waiting for Employee', done: 'Complete', fail: 'Email failed', cancelled: 'Cancelled' };
+const ST = { emp: 'Waiting for Employee', empl: 'Waiting for HR', done: 'Complete', fail: 'Email failed', cancelled: 'Cancelled' };
 const FONTS = ['dancing', 'vibes', 'caveat', 'sacramento'];   // must match the style choices on contracts/sign.html
 
 const out = (code, body) => ({ statusCode: code, body: JSON.stringify(body) });
@@ -71,6 +71,7 @@ function findByToken(rows, t) {
   t = String(t || '').trim(); if (t.length < 20) return null;
   for (const r of rows) {
     if (cell(r, 'empTok') === t) return { r, role: 'employee' };
+    if (cell(r, 'emplTok') === t) return { r, role: 'employer' };   // HR's link to add EDLS's signature
     if (cell(r, 'finalTok') === t) return { r, role: 'final' };
   }
   return null;

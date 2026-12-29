@@ -80,42 +80,22 @@ function refresh() {
   if (!details) { $('work').hidden = true; return; }
   if (emailFor !== details.id) {   // a different employee: start fresh (email, send button, message)
     emailFor = details.id; $('empEmail').value = details.email; $('sendBtn').disabled = false;
-    setStatus($('sendStatus'), 'The employee signs next. The signed copy then comes back to HR by email.'); $('hrConfirm').checked = false;
+    setStatus($('sendStatus'), 'The employee signs first. Then you get an email to add EDLS’s signature.');
   }
   if (!type) { $('work').hidden = true; return; }
   values = defaultsFor(type, details, values);
   ContractView.render($('contract'), type, values, { editable: 'all', onInput: (k, v) => { values[k] = v; } });
-  hrPreview();
   $('work').hidden = false;
 }
 document.querySelectorAll('input[name="ctype"]').forEach(r => r.addEventListener('change', refresh));
 
-// --- HR's signature for EDLS (the name and style are remembered on this computer for next time) ---
-const hrFont = () => document.querySelector('input[name="hrFont"]:checked').value;
-function hrPreview() {
-  const name = $('hrName').value.trim();
-  ContractView.setSignature($('contract'), 'employer', name ? { name, font: hrFont() } : null, name ? new Date().toISOString() : '');
-  document.querySelectorAll('#hrFonts .typed-sig').forEach(s => { s.textContent = name || 'Your Name'; });
-}
-try {
-  const saved = JSON.parse(localStorage.getItem('edlsHrSignature') || 'null');
-  if (saved && saved.name) { $('hrName').value = saved.name; const r = document.querySelector(`input[name="hrFont"][value="${saved.font}"]`); if (r) r.checked = true; }
-} catch (e) { /* storage unavailable: nothing to remember */ }
-$('hrName').addEventListener('input', hrPreview);
-document.querySelectorAll('input[name="hrFont"]').forEach(r => r.addEventListener('change', hrPreview));
-
-// --- sign and send ---
+// --- send for signing ---
 $('sendBtn').addEventListener('click', async () => {
   if (!selected || !type) return;
-  const name = $('hrName').value.trim();
-  if (name.length < 2) return setStatus($('sendStatus'), 'Please type your name to sign.', 'error');
-  if (!$('hrConfirm').checked) return setStatus($('sendStatus'), 'Please tick the confirmation box.', 'error');
   $('sendBtn').disabled = true; setStatus($('sendStatus'), 'Sending…');
   try {
-    const signature = { name, font: hrFont() };
-    const r = await api('contract-request', { method: 'POST', body: { type, employeeId: selected.id, email: $('empEmail').value.trim(), values, signature } });
-    try { localStorage.setItem('edlsHrSignature', JSON.stringify(signature)); } catch (e) { /* not essential */ }
-    setStatus($('sendStatus'), `Signed and sent to ${r.sentTo}. When the employee signs, the signed copy comes back to you by email.`, 'success');
+    const r = await api('contract-request', { method: 'POST', body: { type, employeeId: selected.id, email: $('empEmail').value.trim(), values } });
+    setStatus($('sendStatus'), `Sent to ${r.sentTo}. When they have signed, you will get an email to add EDLS’s signature.`, 'success');
   } catch (e) {
     setStatus($('sendStatus'), e.message, 'error'); $('sendBtn').disabled = false;
     if (e.code === 401) { sessionStorage.removeItem('edlsHrCode'); }
