@@ -1,7 +1,7 @@
-// Signing page: the employee, the employer, and HR's final copy all open this page with a private link (?t=...).
+// Signing page: the employee, and HR's final copy, open this page with a private link (?t=...). EDLS (HR) signs earlier, on the HR page.
 const $ = id => document.getElementById(id);
 const token = new URLSearchParams(location.search).get('t') || '';
-const ROLE = { employee: 'EMPLOYEE', employer: 'EMPLOYER', final: 'SIGNED COPY' };
+const ROLE = { employee: 'EMPLOYEE', final: 'SIGNED COPY' };
 let state = null, view = null;
 
 function notice(text, kind) { const n = $('notice'); n.textContent = text; n.className = 'notice no-print' + (kind ? ' ' + kind : ''); n.hidden = !text; }
@@ -33,7 +33,7 @@ async function load() {
     document.title = `Employment Contract — ${data.values.name || ''}`.trim();
     draw();
     if (data.canSign) {
-      $('intro').textContent = data.role === 'employee' ? 'Please read your contract carefully, then sign at the bottom.' : `${data.values.name} has signed. Please review the contract and add the employer’s signature.`;
+      $('intro').textContent = `EDLS has already signed (${data.employerSignature ? data.employerSignature.name : 'HR'}). Please read your contract carefully, then sign at the bottom.`;
       $('signPanel').hidden = false;
       if (data.editable.length) $('signHelp').textContent = 'Read the contract above. You can correct the highlighted details if they are wrong. Then type your full name and pick a style: that becomes your signature.';
     } else {
@@ -61,7 +61,6 @@ $('signBtn').addEventListener('click', async () => {
     state.canSign = false; $('signPanel').hidden = true; draw();
     const mine = { name, font: font() }, now = new Date().toISOString();
     ContractView.setSignature($('contract'), state.role, mine, now);
-    if (state.role === 'employer') ContractView.setSignature($('contract'), 'employee', state.employeeSignature, state.employeeSignedAt);
     notice(data.next || 'Thank you. Your signature is saved.', 'success');
   } catch (e) { say(e.message, 'error'); $('signBtn').disabled = false; }
 });
